@@ -2,8 +2,11 @@ import Foundation
 
 public struct GuidedSessionRoute {
     private let gate = SessionEntryGateView()
+    private let resultsRoute: ResultsRoute
 
-    public init() {}
+    public init(resultsRoute: ResultsRoute = ResultsRoute()) {
+        self.resultsRoute = resultsRoute
+    }
 
     public func startIfAllowed(
         permissionState: HealthPermissionState,
@@ -19,5 +22,13 @@ public struct GuidedSessionRoute {
         let model = view.start()
         feedback.handleTransition(to: controller.currentState().currentStep.phase)
         return model
+    }
+
+    public func completeSession(
+        output: SessionMetricOutput,
+        completedAt: Date,
+        coordinator: AppCoordinator
+    ) -> ResultsViewModel {
+        resultsRoute.start(output: output, completedAt: completedAt, coordinator: coordinator)
     }
 }

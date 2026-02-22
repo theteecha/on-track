@@ -1,6 +1,14 @@
 import XCTest
 @testable import RecoveryHRWatch
 
+private final class RecoveryTestNotifier: HapticNotifying {
+    private(set) var phases: [RecoveryPhase] = []
+
+    func notifyTransition(to phase: RecoveryPhase) {
+        phases.append(phase)
+    }
+}
+
 final class RecoveryRouteIntegrationTests: XCTestCase {
     func testGuidedInterruptionPresentsResumeAndRestartChoicesForResumableSnapshot() {
         let controller = GuidedFlowController()
@@ -48,6 +56,27 @@ final class RecoveryRouteIntegrationTests: XCTestCase {
         XCTAssertEqual(model?.phaseSummary, "Step 2 of 7: captureAverageOne")
     }
 
+    func testApplyResumeEmitsTransitionFeedbackForRestoredPhase() {
+        let controller = GuidedFlowController()
+        _ = controller.start()
+        _ = controller.advance()
+        let coordinator = AppCoordinator()
+        let snapshot = GuidedSessionRoute().interruptionSnapshot(controller: controller)
+        let notifier = RecoveryTestNotifier()
+        let feedback = TransitionFeedbackCoordinator(notifier: notifier)
+
+        let model = RecoveryRoute().apply(
+            choice: .resume,
+            snapshot: snapshot,
+            controller: controller,
+            coordinator: coordinator,
+            feedback: feedback
+        )
+
+        XCTAssertNotNil(model)
+        XCTAssertEqual(notifier.phases, [.captureAverageOne])
+    }
+
     func testApplyRestartFallsBackForRestartOnlySnapshotAndResetsSession() {
         let controller = GuidedFlowController()
         _ = controller.start()
@@ -88,5 +117,31 @@ final class RecoveryRouteIntegrationTests: XCTestCase {
         XCTAssertEqual(controller.currentState().countdownRemaining, 60)
         XCTAssertTrue(controller.currentState().isRunning)
         XCTAssertEqual(restartModel?.title, "Step 1")
+    }
+
+    func testApplyRestartEmitsTransitionFeedbackForStepOne() {
+        let controller = GuidedFlowController()
+        _ = controller.start()
+        _ = controller.advance()
+        let snapshot = InterruptionSnapshot(
+            phase: .complete,
+            stepIndex: 6,
+            totalSteps: 7,
+            countdownRemaining: 0,
+            wasRunning: false,
+            wasComplete: true
+        )
+        let notifier = RecoveryTestNotifier()
+        let feedback = TransitionFeedbackCoordinator(notifier: notifier)
+
+        _ = RecoveryRoute().apply(
+            choice: .restart,
+            snapshot: snapshot,
+            controller: controller,
+            coordinator: AppCoordinator(),
+            feedback: feedback
+        )
+
+        XCTAssertEqual(notifier.phases, [.settleLying])
     }
 }

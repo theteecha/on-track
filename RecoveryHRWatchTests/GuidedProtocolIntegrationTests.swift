@@ -80,4 +80,25 @@ final class GuidedProtocolIntegrationTests: XCTestCase {
         }
         XCTAssertEqual(payload.timestamp, completedAt)
     }
+
+    func testGuidedRouteCanHandoffInterruptedSessionToRecoveryPrompt() {
+        let route = GuidedSessionRoute()
+        let controller = GuidedFlowController()
+        let coordinator = AppCoordinator()
+
+        _ = controller.start()
+        _ = controller.advance()
+        _ = controller.tick(seconds: 15)
+
+        let prompt = route.presentRecoveryPrompt(controller: controller, coordinator: coordinator)
+
+        XCTAssertEqual(prompt.availability, .resumeOrRestart)
+        XCTAssertEqual(prompt.actions.map(\.choice), [.resume, .restart])
+        guard case .recovery(let snapshot) = coordinator.route else {
+            XCTFail("Expected recovery route after interruption handoff")
+            return
+        }
+        XCTAssertEqual(snapshot.phase, .captureAverageOne)
+        XCTAssertEqual(snapshot.countdownRemaining, 105)
+    }
 }

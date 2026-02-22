@@ -43,4 +43,47 @@ final class GuidedFlowControllerTests: XCTestCase {
         let floored = controller.tick(seconds: 1000)
         XCTAssertEqual(floored.countdownRemaining, 0)
     }
+
+    func testRestorePreservesPhaseCountdownAndRunningState() {
+        let controller = GuidedFlowController()
+        let snapshot = InterruptionSnapshot(
+            phase: .postPeakDrop,
+            stepIndex: 3,
+            totalSteps: 7,
+            countdownRemaining: 14,
+            wasRunning: true,
+            wasComplete: false
+        )
+
+        let restored = controller.restore(from: snapshot)
+
+        XCTAssertNotNil(restored)
+        XCTAssertEqual(restored?.currentStep.phase, .postPeakDrop)
+        XCTAssertEqual(restored?.stepIndex, 3)
+        XCTAssertEqual(restored?.countdownRemaining, 14)
+        XCTAssertEqual(restored?.totalSteps, 7)
+        XCTAssertEqual(restored?.isRunning, true)
+        XCTAssertEqual(restored?.isComplete, false)
+    }
+
+    func testResetAfterRestoreReturnsToInitialStepAndStopsRunningUntilStart() {
+        let controller = GuidedFlowController()
+        _ = controller.restore(
+            from: InterruptionSnapshot(
+                phase: .captureAverageFour,
+                stepIndex: 5,
+                totalSteps: 7,
+                countdownRemaining: 22,
+                wasRunning: true,
+                wasComplete: false
+            )
+        )
+
+        let reset = controller.reset()
+
+        XCTAssertEqual(reset.currentStep.phase, .settleLying)
+        XCTAssertEqual(reset.countdownRemaining, 60)
+        XCTAssertFalse(reset.isRunning)
+        XCTAssertFalse(reset.isComplete)
+    }
 }

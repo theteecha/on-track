@@ -21,6 +21,14 @@ final class AppShellLaunchTests: XCTestCase {
         XCTAssertEqual(model.primaryActionTitle, "Start Recovery")
     }
 
+    func testHomeViewModelUsesPlainLanguageHelperCopy() {
+        let model = HomeViewModel()
+
+        XCTAssertEqual(model.title, "Recovery Check")
+        XCTAssertEqual(model.subtitle, "Run a guided recovery check after your workout.")
+        XCTAssertEqual(model.helperText, "The watch guides each step and timing cue for you.")
+    }
+
     func testCoordinatorCanNavigateToHistoryList() {
         let coordinator = AppCoordinator()
 

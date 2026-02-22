@@ -29,6 +29,7 @@ final class RecoveryRouteIntegrationTests: XCTestCase {
         XCTAssertEqual(prompt.availability, .resumeOrRestart)
         XCTAssertEqual(prompt.actions.map(\.choice), [.resume, .restart])
         XCTAssertEqual(prompt.actions.map(\.title), ["Resume", "Restart"])
+        XCTAssertEqual(prompt.message, "Resume where you stopped or restart from Step 1.")
     }
 
     func testApplyResumeRestoresGuidedStateAndRoutesBackToGuidedSession() {
@@ -52,8 +53,8 @@ final class RecoveryRouteIntegrationTests: XCTestCase {
         XCTAssertNotNil(model)
         XCTAssertEqual(controller.currentState().currentStep.phase, .captureAverageOne)
         XCTAssertEqual(controller.currentState().countdownRemaining, 90)
-        XCTAssertEqual(model?.countdown, "1:30 remaining")
-        XCTAssertEqual(model?.phaseSummary, "Step 2 of 7: captureAverageOne")
+        XCTAssertEqual(model?.countdown, "1:30 left")
+        XCTAssertEqual(model?.phaseSummary, "Step 2 of 7 - HR 1 Average")
     }
 
     func testApplyResumeEmitsTransitionFeedbackForRestoredPhase() {
@@ -96,6 +97,7 @@ final class RecoveryRouteIntegrationTests: XCTestCase {
         let prompt = route.start(snapshot: completedSnapshot, coordinator: coordinator)
         XCTAssertEqual(prompt.availability, .restartOnly)
         XCTAssertEqual(prompt.actions.map(\.choice), [.restart])
+        XCTAssertEqual(prompt.message, "Your last session can't resume safely. Restart from Step 1.")
         XCTAssertNil(
             route.apply(
                 choice: .resume,

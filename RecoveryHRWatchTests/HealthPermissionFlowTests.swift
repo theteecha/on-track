@@ -30,10 +30,23 @@ final class HealthPermissionFlowTests: XCTestCase {
         let viewModel = PermissionRecoveryViewModel(state: .denied)
         XCTAssertTrue(viewModel.canRetry)
         XCTAssertEqual(viewModel.title, "Permission Needed")
+        XCTAssertEqual(viewModel.guidance, "Turn on heart rate access in Health permissions, then try again.")
     }
 
     func testRecoveryModelForRestrictedStateDisablesRetry() {
         let viewModel = PermissionRecoveryViewModel(state: .restricted)
         XCTAssertFalse(viewModel.canRetry)
+        XCTAssertEqual(viewModel.guidance, "This watch cannot share heart rate data because of restrictions.")
+    }
+
+    func testPermissionFlowViewUsesPlainLanguagePrompt() {
+        let model = PermissionFlowViewModel()
+
+        XCTAssertEqual(model.title, "Heart Rate Access")
+        XCTAssertEqual(
+            model.body,
+            "Allow heart rate access so the watch can guide and record your recovery check."
+        )
+        XCTAssertEqual(model.primaryButton, "Allow Access")
     }
 }

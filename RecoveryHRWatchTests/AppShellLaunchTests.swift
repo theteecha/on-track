@@ -13,7 +13,7 @@ final class AppShellLaunchTests: XCTestCase {
 
         view.startTapped(using: coordinator)
 
-        XCTAssertEqual(coordinator.route, .sessionEntry)
+        XCTAssertEqual(coordinator.route, .guidedSession)
     }
 
     func testHomeViewModelUsesSinglePrimaryActionTitle() {

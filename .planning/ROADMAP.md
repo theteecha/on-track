@@ -18,7 +18,7 @@
 | 1 | Foundation and Feasibility ✓ (2026-02-22) | Establish watch-first app shell, permissions, and on-device viability | PLAT-01, PLAT-02, PLAT-03 | 3 |
 | 2 | Guided Protocol Flow ✓ (2026-02-22) | Deliver one-tap start and phase-by-phase guided watch experience | GUID-01, GUID-02, GUID-03, GUID-04, GUID-05 | 4 |
 | 3 | Live HR Data Pipeline ✓ (2026-02-22) | Acquire reliable live HR stream for protocol windows | HR-01 | 3 |
-| 4 | HR Metric Engine | Compute HR 1-4 and invalid-session logic deterministically | HR-02, HR-03, HR-04, HR-05, HR-06 | 4 |
+| 4 | HR Metric Engine ✓ (2026-02-22) | Compute HR 1-4 and invalid-session logic deterministically | HR-02, HR-03, HR-04, HR-05, HR-06 | 4 |
 | 5 | Results Experience | Show clear numbered outcomes immediately after each session | RSLT-01, RSLT-02, RSLT-03 | 3 |
 | 6 | History and Review | Persist sessions and allow easy revisit of prior entries | HIST-01, HIST-02, HIST-03 | 3 |
 | 7 | Reliability and Test Coverage | Harden interruption handling and verify core logic with tests | QUAL-01, QUAL-03 | 3 |
@@ -101,4 +101,4 @@ Success criteria:
 | Any phase without requirements | None |
 
 ---
-*Last updated: 2026-02-22 after phase 3 execution*
+*Last updated: 2026-02-22 after phase 4 execution*

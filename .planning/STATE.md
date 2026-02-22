@@ -2,7 +2,7 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Phase 3 complete; ready to plan Phase 4
+**Current Stage:** Phase 4 planned
 
 ## Project Reference
 
@@ -47,6 +47,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Phase 2 Execution | Complete | Guided flow delivered and verified (02-01 through 02-03) |
 | Phase 3 Planning | Complete | 03-01 through 03-03 plans created and verified |
 | Phase 3 Execution | Complete | Live HR pipeline delivered and verified (03-01 through 03-03) |
+| Phase 4 Planning | Complete | 04-01 through 04-03 plans created and verified |
 
 ## Decisions Log
 
@@ -66,7 +67,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 
 ## Next Command
 
-`/prompts:gsd-plan-phase 4`
+`/prompts:gsd-execute-phase 4`
 
 ---
-*Last updated: 2026-02-22 after phase 3 completion*
+*Last updated: 2026-02-22 after phase 4 planning*

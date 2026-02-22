@@ -95,8 +95,8 @@
 | HIST-03 | Phase 6 | Complete |
 | QUAL-01 | Phase 7 | Complete |
 | QUAL-03 | Phase 7 | Complete |
-| QUAL-02 | Phase 8 | Pending |
-| QUAL-04 | Phase 8 | Pending |
+| QUAL-02 | Phase 8 | Complete |
+| QUAL-04 | Phase 8 | Complete |
 
 **Coverage:**
 - v1 requirements: 24 total
@@ -105,4 +105,4 @@
 
 ---
 *Requirements defined: 2026-02-22*
-*Last updated: 2026-02-22 after phase 7 execution*
+*Last updated: 2026-02-22 after phase 8 execution*

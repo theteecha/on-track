@@ -2,14 +2,14 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Phase 8 planning complete; ready to execute Phase 8
+**Current Stage:** All roadmap phases complete; ready for user verification
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** Run one guided recovery protocol on Apple Watch with minimal manual effort and reliable HR 1-4 results every time.
-**Current focus:** Phase 8 - Accessibility and Release Readiness
+**Current focus:** User verification and final release validation
 
 ## Workflow Configuration
 
@@ -56,6 +56,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Phase 7 Planning | Complete | 07-01 through 07-03 plans created and verified |
 | Phase 7 Execution | Complete | Reliability + test coverage delivered and verified (07-01 through 07-03) |
 | Phase 8 Planning | Complete | 08-01 through 08-03 plans created and verified |
+| Phase 8 Execution | Complete | Accessibility/readiness delivered and verified (08-01 through 08-03) |
 
 ## Decisions Log
 
@@ -80,10 +81,12 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | 2026-02-22 | Reuse results render shape for history detail | Prevents output drift between immediate and historical review |
 | 2026-02-22 | Model interruption recovery as snapshot + availability + explicit actions | Keeps resume/restart logic deterministic and testable |
 | 2026-02-22 | Add guided/controller restore hooks for recovery route | Enables safe resume without coupling recovery decisions to UI state rendering |
+| 2026-02-22 | Model first-run education as route + view-model + store seam | Preserves deterministic onboarding behavior without platform UI coupling |
+| 2026-02-22 | Capture release readiness as checklist + QA script docs | Makes final validation repeatable for non-technical testing |
 
 ## Next Command
 
-`/prompts:gsd-execute-phase 8`
+`/prompts:gsd-verify-work 8`
 
 ---
-*Last updated: 2026-02-22 after phase 8 planning*
+*Last updated: 2026-02-22 after phase 8 execution*

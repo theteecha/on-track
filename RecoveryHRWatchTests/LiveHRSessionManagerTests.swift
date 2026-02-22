@@ -82,4 +82,44 @@ final class LiveHRSessionManagerTests: XCTestCase {
         }
         XCTAssertEqual(reason, "start_failed")
     }
+
+    func testRepeatedStartWhileRunningDoesNotCallProviderTwice() {
+        let provider = MockHRSensorProvider()
+        let manager = LiveHRSessionManager(sensorProvider: provider)
+
+        XCTAssertEqual(manager.start(), .running)
+        XCTAssertEqual(manager.start(), .running)
+
+        XCTAssertEqual(provider.startCalled, 1)
+        XCTAssertEqual(manager.state, .running)
+    }
+
+    func testStopWhileIdleIsNoOp() {
+        let provider = MockHRSensorProvider()
+        let manager = LiveHRSessionManager(sensorProvider: provider)
+
+        XCTAssertEqual(manager.stop(), .idle)
+        XCTAssertEqual(provider.stopCalled, 0)
+        XCTAssertEqual(manager.state, .idle)
+    }
+
+    func testStopFailureSetsFailedStateAndSubsequentCallsRemainStable() {
+        let provider = MockHRSensorProvider()
+        let manager = LiveHRSessionManager(sensorProvider: provider)
+        provider.shouldFailStop = true
+        _ = manager.start()
+
+        let firstStop = manager.stop()
+        let secondStop = manager.stop()
+        let restartAttempt = manager.start()
+
+        guard case .failed(let firstReason) = firstStop else {
+            return XCTFail("Expected stop failure to set failed state")
+        }
+        XCTAssertEqual(firstReason, "stop_failed")
+        XCTAssertEqual(secondStop, firstStop)
+        XCTAssertEqual(restartAttempt, firstStop)
+        XCTAssertEqual(provider.stopCalled, 1)
+        XCTAssertEqual(provider.startCalled, 1)
+    }
 }

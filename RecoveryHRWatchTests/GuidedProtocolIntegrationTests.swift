@@ -58,4 +58,26 @@ final class GuidedProtocolIntegrationTests: XCTestCase {
         XCTAssertEqual(state2.currentStep.phase, .captureAverageOne)
         XCTAssertEqual(state2.countdownRemaining, GuidedFlowStep.from(phase: .captureAverageOne).durationSeconds)
     }
+
+    func testGuidedCompletionTransitionsToResultsRoute() {
+        let route = GuidedSessionRoute()
+        let coordinator = AppCoordinator()
+        let fixture = MetricFixtureCatalog.validSession()
+        let output = SessionMetricEngine().compute(samples: fixture.samples, context: fixture.context)
+        let completedAt = Date(timeIntervalSince1970: 100_000)
+
+        let results = route.completeSession(
+            output: output,
+            completedAt: completedAt,
+            coordinator: coordinator
+        )
+
+        XCTAssertEqual(results.statusText, "Complete")
+        XCTAssertEqual(results.metricRows.map(\.label), ["HR 1", "HR 2", "HR 3", "HR 4"])
+        guard case .results(let payload) = coordinator.route else {
+            XCTFail("Expected coordinator to route to results after completion")
+            return
+        }
+        XCTAssertEqual(payload.timestamp, completedAt)
+    }
 }

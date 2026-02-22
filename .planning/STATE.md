@@ -51,6 +51,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Phase 4 Execution | Complete | HR metric engine delivered and verified (04-01 through 04-03) |
 | Phase 5 Planning | Complete | 05-01 through 05-03 plans created and verified |
 | Phase 5 Execution | Complete | Results experience delivered and verified (05-01 through 05-03) |
+| Phase 6 Planning | Complete | 06-01 through 06-03 plans created and verified |
 
 ## Decisions Log
 
@@ -74,7 +75,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 
 ## Next Command
 
-`/prompts:gsd-plan-phase 6`
+`/prompts:gsd-execute-phase 6`
 
 ---
-*Last updated: 2026-02-22 after phase 5 execution*
+*Last updated: 2026-02-22 after phase 6 planning*

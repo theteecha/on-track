@@ -146,4 +146,21 @@ final class RecoveryRouteIntegrationTests: XCTestCase {
 
         XCTAssertEqual(notifier.phases, [.settleLying])
     }
+
+    func testRecoveryPromptUsesConciseActionTitlesAndMessageLength() {
+        let route = RecoveryRoute()
+        let prompt = route.render(
+            snapshot: InterruptionSnapshot(
+                phase: .captureAverageOne,
+                stepIndex: 1,
+                totalSteps: 7,
+                countdownRemaining: 80,
+                wasRunning: true,
+                wasComplete: false
+            )
+        )
+
+        XCTAssertEqual(prompt.actions.map(\.title), ["Resume", "Restart"])
+        XCTAssertLessThanOrEqual(prompt.message.count, 48)
+    }
 }

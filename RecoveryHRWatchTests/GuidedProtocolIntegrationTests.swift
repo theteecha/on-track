@@ -101,4 +101,28 @@ final class GuidedProtocolIntegrationTests: XCTestCase {
         XCTAssertEqual(snapshot.phase, .captureAverageOne)
         XCTAssertEqual(snapshot.countdownRemaining, 105)
     }
+
+    func testFirstRunExplanationCanContinueIntoGuidedRouteStart() {
+        let home = HomeView()
+        let firstRunStore = InMemoryFirstRunExperienceStore()
+        let coordinator = AppCoordinator()
+        let route = GuidedSessionRoute()
+        let controller = GuidedFlowController()
+        let notifier = CapturingHapticNotifier()
+        let feedback = TransitionFeedbackCoordinator(notifier: notifier)
+
+        let startResult = home.startTapped(using: coordinator, firstRunStore: firstRunStore)
+        guard case .showedFirstRunExplanation = startResult else {
+            return XCTFail("Expected first-run explanation before guided start")
+        }
+
+        FirstRunExplanationRoute().continueToGuidedSession(coordinator: coordinator, firstRunStore: firstRunStore)
+        let guidedModel = route.startIfAllowed(permissionState: .ready, controller: controller, feedback: feedback)
+
+        XCTAssertTrue(firstRunStore.hasSeenFirstRunExplanation())
+        XCTAssertEqual(coordinator.route, .guidedSession)
+        XCTAssertNotNil(guidedModel)
+        XCTAssertEqual(guidedModel?.countdown, "1:00 left")
+        XCTAssertEqual(notifier.phases, [.settleLying])
+    }
 }

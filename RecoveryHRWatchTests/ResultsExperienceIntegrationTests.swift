@@ -84,4 +84,36 @@ final class ResultsExperienceIntegrationTests: XCTestCase {
         XCTAssertEqual(detail.metricRows.map(\.label), ["HR 1", "HR 2", "HR 3", "HR 4"])
         XCTAssertEqual(detail.metricRows.map(\.value), ["64", "110", "95", "82"])
     }
+
+    func testResultsAndHistoryFlowRemainUsableAfterFirstRunExplanationAcknowledge() {
+        let onboardingStore = InMemoryFirstRunExperienceStore()
+        let homeCoordinator = AppCoordinator()
+        let home = HomeView()
+
+        _ = home.startTapped(using: homeCoordinator, firstRunStore: onboardingStore)
+        FirstRunExplanationRoute().continueToGuidedSession(
+            coordinator: homeCoordinator,
+            firstRunStore: onboardingStore
+        )
+
+        let fixture = MetricFixtureCatalog.validSession()
+        let output = SessionMetricEngine().compute(samples: fixture.samples, context: fixture.context)
+        let resultCoordinator = AppCoordinator()
+        let payload = SessionResultMapper().map(output: output, timestamp: Date(timeIntervalSince1970: 96_000))
+        let repository = SessionHistoryRepository(store: InMemorySessionHistoryStore())
+        let saved = repository.save(payload: payload)
+
+        _ = ResultsRoute().start(output: output, completedAt: payload.timestamp, coordinator: resultCoordinator)
+        let detail = HistoryDetailRoute(repository: repository).open(
+            selection: SessionHistorySelection(entryID: saved.id)
+        )
+
+        XCTAssertTrue(onboardingStore.hasSeenFirstRunExplanation())
+        guard case .results = resultCoordinator.route else {
+            return XCTFail("Expected results route after completion")
+        }
+        XCTAssertFalse(detail.isMissing)
+        XCTAssertEqual(detail.statusText, "Complete")
+        XCTAssertEqual(detail.metricRows.count, 4)
+    }
 }

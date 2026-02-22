@@ -20,4 +20,12 @@ final class AppShellLaunchTests: XCTestCase {
         let model = HomeViewModel()
         XCTAssertEqual(model.primaryActionTitle, "Start Recovery")
     }
+
+    func testCoordinatorCanNavigateToHistoryList() {
+        let coordinator = AppCoordinator()
+
+        coordinator.showHistoryList()
+
+        XCTAssertEqual(coordinator.route, .historyList)
+    }
 }

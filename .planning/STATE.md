@@ -2,14 +2,14 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Phase 3 planned
+**Current Stage:** Phase 3 complete; ready to plan Phase 4
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** Run one guided recovery protocol on Apple Watch with minimal manual effort and reliable HR 1-4 results every time.
-**Current focus:** Phase 3 - Live HR Data Pipeline
+**Current focus:** Phase 4 - HR Metric Engine
 
 ## Workflow Configuration
 
@@ -46,6 +46,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Phase 2 Planning | Complete | 02-01 through 02-03 plans created and verified |
 | Phase 2 Execution | Complete | Guided flow delivered and verified (02-01 through 02-03) |
 | Phase 3 Planning | Complete | 03-01 through 03-03 plans created and verified |
+| Phase 3 Execution | Complete | Live HR pipeline delivered and verified (03-01 through 03-03) |
 
 ## Decisions Log
 
@@ -60,10 +61,12 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | 2026-02-22 | Keep dry-run engine independent from HR metrics | Preserves clear handoff to later HR pipeline/metric phases |
 | 2026-02-22 | Route home start directly to guided session | Aligns one-tap UX with GUID-01 and integration tests |
 | 2026-02-22 | Gate guided route with explicit permission decision | Prevents invalid session starts and keeps route deterministic |
+| 2026-02-22 | Model HR pipeline as subscriber to session events | Simplifies lifecycle integration and stream delivery |
+| 2026-02-22 | Track missing/noisy/stale metrics in dedicated monitor | Enables deterministic downstream validity checks |
 
 ## Next Command
 
-`/prompts:gsd-execute-phase 3`
+`/prompts:gsd-plan-phase 4`
 
 ---
-*Last updated: 2026-02-22 after phase 3 planning*
+*Last updated: 2026-02-22 after phase 3 completion*

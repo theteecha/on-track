@@ -9,15 +9,15 @@ public struct PermissionRecoveryViewModel: Equatable {
         switch state {
         case .denied:
             self.title = "Permission Needed"
-            self.guidance = "Allow heart rate access in Health permissions, then try again."
+            self.guidance = "Turn on heart rate access in Health permissions, then try again."
             self.canRetry = true
         case .restricted:
             self.title = "Permission Restricted"
-            self.guidance = "This watch is restricted from sharing heart rate data."
+            self.guidance = "This watch cannot share heart rate data because of restrictions."
             self.canRetry = false
         default:
             self.title = "Permission Ready"
-            self.guidance = "You can start your recovery session."
+            self.guidance = "Heart rate access is ready. You can start."
             self.canRetry = false
         }
     }

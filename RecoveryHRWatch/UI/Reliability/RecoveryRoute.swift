@@ -74,11 +74,11 @@ public struct RecoveryRoute {
     private func message(for availability: RecoveryAvailability) -> String {
         switch availability {
         case .none:
-            return "No interrupted session is available to recover."
+            return "No interrupted session is ready to recover."
         case .restartOnly:
-            return "Your last session can't be resumed safely. Restart from Step 1."
+            return "Your last session can't resume safely. Restart from Step 1."
         case .resumeOrRestart:
-            return "Resume where you left off or restart from Step 1."
+            return "Resume where you stopped or restart from Step 1."
         }
     }
 }

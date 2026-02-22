@@ -7,7 +7,7 @@ public struct PermissionFlowViewModel: Equatable {
 
     public init() {
         self.title = "Heart Rate Access"
-        self.body = "We need heart rate access to guide your recovery check."
+        self.body = "Allow heart rate access so the watch can guide and record your recovery check."
         self.primaryButton = "Allow Access"
     }
 }

@@ -2,7 +2,7 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Executing Phase 1 (Wave 3 next)
+**Current Stage:** Phase 1 execution complete (verification in progress)
 
 ## Project Reference
 
@@ -42,7 +42,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Research | Complete | watch-first architecture recommended |
 | Requirements | Complete | 24 v1 requirements defined |
 | Roadmap | Complete | 8 phases with full requirement mapping |
-| Execution | In Progress | 01-01 and 01-02 complete, 01-03 next |
+| Execution | In Progress | 01-01, 01-02, 01-03 complete; phase verification running |
 
 ## Decisions Log
 
@@ -54,6 +54,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | 2026-02-22 | Use coordinator-based app shell route model | Keeps navigation state decoupled from UI details |
 | 2026-02-22 | Centralize first-run copy constants | Preserves plain-language UX consistency |
 | 2026-02-22 | Isolate permissions behind provider protocol | Enables deterministic permission-flow testing |
+| 2026-02-22 | Keep dry-run engine independent from HR metrics | Preserves clear handoff to later HR pipeline/metric phases |
 
 ## Next Command
 

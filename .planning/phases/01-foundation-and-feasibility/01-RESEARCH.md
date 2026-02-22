@@ -1,54 +1,68 @@
-# Phase 1 Research: Foundation and Feasibility
+# Phase 1 Research: Foundation and Feasibility (Refresh)
 
-## Phase
+## Scope
 
 - Phase: 1 - Foundation and Feasibility
 - Goal: Establish watch-first app shell, permissions, and on-device viability
 - Requirements: PLAT-01, PLAT-02, PLAT-03
+- Mode: Forced refresh via `--research`
 
-## What Matters Most for Planning
+## Key Planning Findings
 
-1. Choose a watch-first architecture that does not require an iPhone companion for the primary workflow.
-2. Build a resilient HealthKit authorization flow early (including denied/restricted states).
-3. Prove feasibility on device with a dry-run session path before implementing the full HR protocol.
+1. watchOS-only is feasible for v1 core flow.
+- Core guided flow and local history can run on watch without iPhone tethering.
+- iPhone companion is optional and should remain deferred to v2.
 
-## Recommended Technical Direction
+2. Permission UX is the highest early failure risk.
+- Users abandon quickly when Health permissions are unclear.
+- First-run explanation + clear denied/restricted recovery is required.
 
-- App structure:
-  - watchOS SwiftUI app lifecycle
-  - Feature folders: `AppShell`, `Health`, `Session`, `Storage`, `UI`
-- Health permissions:
-  - Request `heartRate` read access through HealthKit permission service
-  - Map status to user-facing states: `unknown`, `ready`, `denied`, `restricted`
-- Session feasibility:
-  - Implement a phase state machine for a dry-run (timers/prompts only)
-  - Keep session engine independent from UI for later unit testing
+3. Feasibility proof should be timer-driven dry run first.
+- Prove session lifecycle and prompts before full HR algorithm work.
+- Keep HR capture plumbing minimal in this phase (just readiness scaffolding).
 
-## Risk Register (Phase 1)
+## Recommended Architecture Moves in Phase 1
 
-1. Permission friction blocks first-use success.
-- Mitigation: dedicated permission explainer screen and retry path.
+### App Shell Boundary
 
-2. Over-coupling UI and HealthKit logic makes later changes expensive.
-- Mitigation: protocol-driven service layer and explicit state models.
+- Create root watch app shell with explicit route/state object.
+- Keep shell independent from HealthKit and session internals.
 
-3. watch-only assumption might fail on older hardware behavior.
-- Mitigation: explicit feasibility checks with simulator + real watch runbook in this phase.
+### Health Boundary
 
-## Decisions Locked by Project Context
+- Encapsulate authorization in one permission service.
+- Return domain states (unknown, requesting, ready, denied, restricted).
 
-- watchOS-first implementation is required.
-- iPhone companion is deferred (v2).
-- user experience should remain plain-language and low friction.
+### Session Boundary
 
-## Planning Implications
+- Build dry-run engine for phase progression and timer prompts.
+- Gate session entry based on permission readiness.
 
-- Keep Phase 1 to project bootstrap, permissions, and dry-run viability only.
-- Do not implement full HR1-HR4 algorithms yet (Phase 4 scope).
-- Include build and smoke-test verification tasks to prove Phase 1 readiness for Phase 2.
+## Compatibility and Feasibility Checklist
 
-## Outputs This Phase Should Enable
+- watchOS target launches from fresh install.
+- HealthKit entitlement/permission path validated.
+- Session dry-run works on simulator and at least one real-device runbook path.
 
-- A running watch app shell with a clear entry point.
-- A reliable permission status model usable by later plans.
-- A dry-run protocol flow proving watch-only session progression is viable.
+## Risks and Preventive Controls
+
+1. Risk: Project structure drift before implementation starts.
+- Control: Define app shell, feature folders, and protocol boundaries now.
+
+2. Risk: Hard-coding permission logic in UI views.
+- Control: Service abstraction + state enum + test coverage.
+
+3. Risk: Session flow ambiguity causes later HR metric bugs.
+- Control: deterministic phase model with explicit transitions and tests.
+
+## Planning Constraints to Honor
+
+- Do not build full HR1-HR4 algorithms in this phase.
+- Keep language plain and non-technical in user-facing text.
+- Preserve watch-first operation without iPhone dependency.
+
+## Output Expectations for This Phase
+
+- Launchable watch app shell with primary Start entry.
+- Working permission flow with denied/restricted handling.
+- Dry-run session proof of watch-only protocol viability.

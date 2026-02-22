@@ -45,6 +45,15 @@ public final class DryRunProtocolEngine {
         index = 0
     }
 
+    @discardableResult
+    public func restore(snapshot: DryRunSnapshot) -> DryRunSnapshot? {
+        guard let restoredIndex = orderedPhases.firstIndex(of: snapshot.phase) else {
+            return nil
+        }
+        index = restoredIndex
+        return self.snapshot()
+    }
+
     public func snapshot() -> DryRunSnapshot {
         DryRunSnapshot(phase: currentPhase, isComplete: isComplete)
     }

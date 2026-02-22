@@ -4,6 +4,7 @@ public enum AppRoute: Equatable {
     case home
     case sessionEntry
     case guidedSession
+    case recovery(InterruptionSnapshot)
     case results(SessionResultPayload)
     case historyList
 }
@@ -25,6 +26,10 @@ public final class AppCoordinator {
 
     public func showResults(_ payload: SessionResultPayload) {
         route = .results(payload)
+    }
+
+    public func showRecovery(_ snapshot: InterruptionSnapshot) {
+        route = .recovery(snapshot)
     }
 
     public func showHistoryList() {

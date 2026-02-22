@@ -41,6 +41,17 @@ public final class GuidedFlowController {
         return currentState()
     }
 
+    @discardableResult
+    public func restore(from snapshot: InterruptionSnapshot) -> GuidedFlowState? {
+        guard engine.restore(snapshot: DryRunSnapshot(phase: snapshot.phase, isComplete: snapshot.wasComplete)) != nil else {
+            return nil
+        }
+
+        countdownRemaining = snapshot.countdownRemaining
+        isRunning = snapshot.wasRunning && !snapshot.wasComplete
+        return currentState()
+    }
+
     public func currentState() -> GuidedFlowState {
         let step = GuidedFlowStep.from(phase: engine.currentPhase)
         let stepOrder: [RecoveryPhase] = [.settleLying, .captureAverageOne, .standAndRise, .postPeakDrop, .settleStanding, .captureAverageFour, .complete]

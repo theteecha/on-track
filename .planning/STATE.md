@@ -2,14 +2,14 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Phase 5 complete; ready to plan Phase 6
+**Current Stage:** Phase 6 complete; ready to plan Phase 7
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** Run one guided recovery protocol on Apple Watch with minimal manual effort and reliable HR 1-4 results every time.
-**Current focus:** Phase 6 - History and Review
+**Current focus:** Phase 7 - Reliability and Test Coverage
 
 ## Workflow Configuration
 
@@ -52,6 +52,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Phase 5 Planning | Complete | 05-01 through 05-03 plans created and verified |
 | Phase 5 Execution | Complete | Results experience delivered and verified (05-01 through 05-03) |
 | Phase 6 Planning | Complete | 06-01 through 06-03 plans created and verified |
+| Phase 6 Execution | Complete | History and review delivered and verified (06-01 through 06-03) |
 
 ## Decisions Log
 
@@ -72,10 +73,12 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | 2026-02-22 | Standardize metric outputs as value + invalid reason per HR1-HR4 | Simplifies downstream results rendering and validity labeling |
 | 2026-02-22 | Route completion to results via payload-carrying AppRoute | Keeps guided flow and results rendering decoupled |
 | 2026-02-22 | Standardize results timestamp formatting to UTC deterministic string | Prevents locale/timezone drift in display and tests |
+| 2026-02-22 | Persist history using repository + store boundaries | Keeps storage concerns decoupled from UI routing |
+| 2026-02-22 | Reuse results render shape for history detail | Prevents output drift between immediate and historical review |
 
 ## Next Command
 
-`/prompts:gsd-execute-phase 6`
+`/prompts:gsd-plan-phase 7`
 
 ---
-*Last updated: 2026-02-22 after phase 6 planning*
+*Last updated: 2026-02-22 after phase 6 execution*

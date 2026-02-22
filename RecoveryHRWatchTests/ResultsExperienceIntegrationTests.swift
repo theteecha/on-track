@@ -63,4 +63,25 @@ final class ResultsExperienceIntegrationTests: XCTestCase {
 
         XCTAssertEqual(timestampText, "1970-01-01 00:00:00 UTC")
     }
+
+    func testPersistedResultCanBeReopenedThroughHistoryDetailRoute() {
+        let fixture = MetricFixtureCatalog.validSession()
+        let output = SessionMetricEngine().compute(samples: fixture.samples, context: fixture.context)
+        let payload = SessionResultMapper().map(
+            output: output,
+            timestamp: Date(timeIntervalSince1970: 95_000)
+        )
+
+        let repository = SessionHistoryRepository(store: InMemorySessionHistoryStore())
+        let saved = repository.save(payload: payload)
+        let detail = HistoryDetailRoute(repository: repository).open(
+            selection: SessionHistorySelection(entryID: saved.id)
+        )
+
+        XCTAssertFalse(detail.isMissing)
+        XCTAssertEqual(detail.title, "Session Results")
+        XCTAssertEqual(detail.statusText, "Complete")
+        XCTAssertEqual(detail.metricRows.map(\.label), ["HR 1", "HR 2", "HR 3", "HR 4"])
+        XCTAssertEqual(detail.metricRows.map(\.value), ["64", "110", "95", "82"])
+    }
 }

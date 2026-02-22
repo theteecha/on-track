@@ -45,6 +45,7 @@
 - [ ] **QUAL-01**: Session can recover safely from interruptions by resuming or restarting with user choice.
 - [ ] **QUAL-02**: In-session UI remains readable at arm's length with concise prompts.
 - [ ] **QUAL-03**: Core logic for phase timing and HR calculations is covered by automated tests.
+- [ ] **QUAL-04**: App includes a plain-language first-run explanation of the protocol for non-technical users.
 
 ## v2 Requirements
 
@@ -70,39 +71,38 @@
 
 ## Traceability
 
-To be populated during roadmap creation.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PLAT-01 | TBD | Pending |
-| PLAT-02 | TBD | Pending |
-| PLAT-03 | TBD | Pending |
-| GUID-01 | TBD | Pending |
-| GUID-02 | TBD | Pending |
-| GUID-03 | TBD | Pending |
-| GUID-04 | TBD | Pending |
-| GUID-05 | TBD | Pending |
-| HR-01 | TBD | Pending |
-| HR-02 | TBD | Pending |
-| HR-03 | TBD | Pending |
-| HR-04 | TBD | Pending |
-| HR-05 | TBD | Pending |
-| HR-06 | TBD | Pending |
-| RSLT-01 | TBD | Pending |
-| RSLT-02 | TBD | Pending |
-| RSLT-03 | TBD | Pending |
-| HIST-01 | TBD | Pending |
-| HIST-02 | TBD | Pending |
-| HIST-03 | TBD | Pending |
-| QUAL-01 | TBD | Pending |
-| QUAL-02 | TBD | Pending |
-| QUAL-03 | TBD | Pending |
+| PLAT-01 | Phase 1 | Pending |
+| PLAT-02 | Phase 1 | Pending |
+| PLAT-03 | Phase 1 | Pending |
+| GUID-01 | Phase 2 | Pending |
+| GUID-02 | Phase 2 | Pending |
+| GUID-03 | Phase 2 | Pending |
+| GUID-04 | Phase 2 | Pending |
+| GUID-05 | Phase 2 | Pending |
+| HR-01 | Phase 3 | Pending |
+| HR-02 | Phase 4 | Pending |
+| HR-03 | Phase 4 | Pending |
+| HR-04 | Phase 4 | Pending |
+| HR-05 | Phase 4 | Pending |
+| HR-06 | Phase 4 | Pending |
+| RSLT-01 | Phase 5 | Pending |
+| RSLT-02 | Phase 5 | Pending |
+| RSLT-03 | Phase 5 | Pending |
+| HIST-01 | Phase 6 | Pending |
+| HIST-02 | Phase 6 | Pending |
+| HIST-03 | Phase 6 | Pending |
+| QUAL-01 | Phase 7 | Pending |
+| QUAL-03 | Phase 7 | Pending |
+| QUAL-02 | Phase 8 | Pending |
+| QUAL-04 | Phase 8 | Pending |
 
 **Coverage:**
-- v1 requirements: 23 total
-- Mapped to phases: 0
-- Unmapped: 23
+- v1 requirements: 24 total
+- Mapped to phases: 24
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-22*
-*Last updated: 2026-02-22 after initial definition*
+*Last updated: 2026-02-22 after roadmap creation*

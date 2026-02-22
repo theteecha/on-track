@@ -36,4 +36,23 @@ final class AppShellLaunchTests: XCTestCase {
 
         XCTAssertEqual(coordinator.route, .historyList)
     }
+
+    func testCoordinatorCanNavigateToFirstRunExplanation() {
+        let coordinator = AppCoordinator()
+
+        coordinator.showFirstRunExplanation()
+
+        XCTAssertEqual(coordinator.route, .firstRunExplanation)
+    }
+
+    func testHomeStartWithReturningUserStoreStartsGuidedSession() {
+        let coordinator = AppCoordinator()
+        let store = InMemoryFirstRunExperienceStore(hasSeenExplanation: true)
+        let view = HomeView()
+
+        let result = view.startTapped(using: coordinator, firstRunStore: store)
+
+        XCTAssertEqual(result, .startedGuidedSession)
+        XCTAssertEqual(coordinator.route, .guidedSession)
+    }
 }

@@ -2,14 +2,14 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Phase 4 complete; ready to plan Phase 5
+**Current Stage:** Phase 5 complete; ready to plan Phase 6
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** Run one guided recovery protocol on Apple Watch with minimal manual effort and reliable HR 1-4 results every time.
-**Current focus:** Phase 5 - Results Experience
+**Current focus:** Phase 6 - History and Review
 
 ## Workflow Configuration
 
@@ -50,6 +50,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Phase 4 Planning | Complete | 04-01 through 04-03 plans created and verified |
 | Phase 4 Execution | Complete | HR metric engine delivered and verified (04-01 through 04-03) |
 | Phase 5 Planning | Complete | 05-01 through 05-03 plans created and verified |
+| Phase 5 Execution | Complete | Results experience delivered and verified (05-01 through 05-03) |
 
 ## Decisions Log
 
@@ -68,10 +69,12 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | 2026-02-22 | Track missing/noisy/stale metrics in dedicated monitor | Enables deterministic downstream validity checks |
 | 2026-02-22 | Use first-peak tie-break for HR2 and post-peak trough for HR3 | Keeps HR2/HR3 deterministic across repeated fixtures |
 | 2026-02-22 | Standardize metric outputs as value + invalid reason per HR1-HR4 | Simplifies downstream results rendering and validity labeling |
+| 2026-02-22 | Route completion to results via payload-carrying AppRoute | Keeps guided flow and results rendering decoupled |
+| 2026-02-22 | Standardize results timestamp formatting to UTC deterministic string | Prevents locale/timezone drift in display and tests |
 
 ## Next Command
 
-`/prompts:gsd-execute-phase 5`
+`/prompts:gsd-plan-phase 6`
 
 ---
-*Last updated: 2026-02-22 after phase 5 planning*
+*Last updated: 2026-02-22 after phase 5 execution*

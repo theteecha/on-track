@@ -10,7 +10,8 @@ public struct GuidedSessionRoute {
         controller: GuidedFlowController,
         feedback: TransitionFeedbackCoordinator
     ) -> GuidedSessionViewModel? {
-        guard gate.canStartSession(permissionState: permissionState) else {
+        let decision = gate.evaluate(permissionState: permissionState)
+        guard decision.allowed else {
             return nil
         }
 

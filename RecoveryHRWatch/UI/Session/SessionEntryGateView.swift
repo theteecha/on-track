@@ -1,5 +1,10 @@
 import Foundation
 
+public struct SessionEntryDecision: Equatable {
+    public let allowed: Bool
+    public let message: String
+}
+
 public struct SessionEntryGateViewModel: Equatable {
     public let canStart: Bool
     public let message: String
@@ -28,7 +33,12 @@ public struct SessionEntryGateViewModel: Equatable {
 public struct SessionEntryGateView {
     public init() {}
 
+    public func evaluate(permissionState: HealthPermissionState) -> SessionEntryDecision {
+        let model = SessionEntryGateViewModel(permissionState: permissionState)
+        return SessionEntryDecision(allowed: model.canStart, message: model.message)
+    }
+
     public func canStartSession(permissionState: HealthPermissionState) -> Bool {
-        SessionEntryGateViewModel(permissionState: permissionState).canStart
+        evaluate(permissionState: permissionState).allowed
     }
 }

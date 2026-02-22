@@ -27,6 +27,6 @@ public struct HomeView {
     }
 
     public func startTapped(using coordinator: AppCoordinator) {
-        coordinator.startSession()
+        coordinator.startGuidedSession()
     }
 }

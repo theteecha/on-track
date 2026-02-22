@@ -3,6 +3,7 @@ import Foundation
 public enum AppRoute: Equatable {
     case home
     case sessionEntry
+    case guidedSession
 }
 
 public final class AppCoordinator {
@@ -14,6 +15,10 @@ public final class AppCoordinator {
 
     public func startSession() {
         route = .sessionEntry
+    }
+
+    public func startGuidedSession() {
+        route = .guidedSession
     }
 
     public func returnHome() {

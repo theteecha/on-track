@@ -1,5 +1,10 @@
 import Foundation
 
+public enum HomeStartActionResult: Equatable {
+    case startedGuidedSession
+    case showedFirstRunExplanation(FirstRunExplanationViewModel)
+}
+
 public struct HomeViewModel: Equatable {
     public let title: String
     public let subtitle: String
@@ -28,5 +33,20 @@ public struct HomeView {
 
     public func startTapped(using coordinator: AppCoordinator) {
         coordinator.startGuidedSession()
+    }
+
+    @discardableResult
+    public func startTapped(
+        using coordinator: AppCoordinator,
+        firstRunStore: any FirstRunExperienceStore,
+        explanationRoute: FirstRunExplanationRoute = FirstRunExplanationRoute()
+    ) -> HomeStartActionResult {
+        if firstRunStore.hasSeenFirstRunExplanation() {
+            coordinator.startGuidedSession()
+            return .startedGuidedSession
+        }
+
+        let explanation = explanationRoute.start(coordinator: coordinator)
+        return .showedFirstRunExplanation(explanation)
     }
 }

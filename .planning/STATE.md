@@ -2,7 +2,7 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Ready for phase planning
+**Current Stage:** Phase 1 planned
 
 ## Project Reference
 
@@ -42,7 +42,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Research | Complete | watch-first architecture recommended |
 | Requirements | Complete | 24 v1 requirements defined |
 | Roadmap | Complete | 8 phases with full requirement mapping |
-| Execution | Pending | Next command plans Phase 1 |
+| Execution | In Progress | Phase 1 plans created, ready to execute |
 
 ## Decisions Log
 
@@ -54,7 +54,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 
 ## Next Command
 
-`/prompts:gsd-plan-phase 1`
+`/prompts:gsd-execute-phase 1`
 
 ---
-*Last updated: 2026-02-22 after roadmap creation*
+*Last updated: 2026-02-22 after phase 1 planning*

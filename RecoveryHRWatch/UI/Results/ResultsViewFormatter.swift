@@ -8,7 +8,6 @@ public struct ResultsViewFormatter {
             title: "Session Results",
             statusText: SessionResultStatusMessage.text(for: payload.status),
             timestamp: payload.timestamp,
-            timestampText: formatTimestamp(payload.timestamp),
             metricRows: payload.metrics.map {
                 ResultMetricRowViewModel(label: $0.label, value: $0.valueText, isValid: $0.isValid)
             }

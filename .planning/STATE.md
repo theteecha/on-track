@@ -2,7 +2,7 @@
 
 **Project:** Recovery HR Watch Protocol
 **Initialized:** 2026-02-22
-**Current Stage:** Phase 1 planned
+**Current Stage:** Executing Phase 1 (Wave 2 next)
 
 ## Project Reference
 
@@ -42,7 +42,7 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | Research | Complete | watch-first architecture recommended |
 | Requirements | Complete | 24 v1 requirements defined |
 | Roadmap | Complete | 8 phases with full requirement mapping |
-| Execution | In Progress | Phase 1 plans created, ready to execute |
+| Execution | In Progress | 01-01 complete, 01-02 next |
 
 ## Decisions Log
 
@@ -51,10 +51,12 @@ See: .planning/PROJECT.md (updated 2026-02-22)
 | 2026-02-22 | Start watchOS-first | User workflow happens on watch during recovery |
 | 2026-02-22 | Keep iPhone companion in v2 | Reduce v1 complexity and ship core workflow sooner |
 | 2026-02-22 | Use comprehensive depth | User requested thorough coverage |
+| 2026-02-22 | Use coordinator-based app shell route model | Keeps navigation state decoupled from UI details |
+| 2026-02-22 | Centralize first-run copy constants | Preserves plain-language UX consistency |
 
 ## Next Command
 
-`/prompts:gsd-execute-phase 1`
+`/prompts:gsd-execute-phase 1` (resume at plan 01-02)
 
 ---
-*Last updated: 2026-02-22 after phase 1 planning*
+*Last updated: 2026-02-22 after plan 01-01 execution*
